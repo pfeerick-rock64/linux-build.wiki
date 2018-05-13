@@ -7,7 +7,7 @@ To use this system as intended, you will need a Jenkins install to manage the bu
 Configuring Jenkins
 
 Plugins
-* AnsiColour
+* AnsiColor
 
 Environment
 * GITHUB_TOKEN
