@@ -30,3 +30,12 @@ invalid argument "=" for --env: invalid environment variable: =
 See 'docker exec --help'.
 ```
 Solution: Check your Jenkins system environment - there is most likely an empty environment variable.
+
+***
+```
+/bin/sh: 1: scripts/basic/fixdep: Exec format error
+scripts/Makefile.host:91: recipe for target 'scripts/basic/fixdep' failed
+make[2]: *** [scripts/basic/fixdep] Error 2
+Makefile:470: recipe for target 'scripts_basic' failed
+```
+Solution: install `sudo apt-get install qemu binfmt-support qemu-user-static`
