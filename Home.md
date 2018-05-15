@@ -17,6 +17,16 @@ Pipeline Settings
 
 Ensure your server/system has Java for Jenkins, and you will need git and docker installed also. Add user `jenkins` to the docker group after docker is installed. Make sure you restart the jenkins service before running your build task for the first time else you will get an error like 
 
+## Troubleshooting
+
 ```
 Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post http://%2Fvar%2Frun%2Fdocker.sock/v1.37/images/create?fromImage=pfeerick%2Frock64-dockerfiles&tag=x86_64: dial unix /var/run/docker.sock: connect: permission denied
 ```
+Solution: Add the `jenkins` user to the docker group (i.e. `sudo usermod -aG docker jenkins`) and restart the jenkins service (i.e. `sudo systemctl restart jenkins`)
+
+***
+```
+invalid argument "=" for --env: invalid environment variable: =
+See 'docker exec --help'.
+```
+Solution: Check your Jenkins system environment - there is most likely an empty environment variable.
